@@ -1005,6 +1005,21 @@ pre code { background: none; border: none; padding: 0; font-size: 0.875rem; colo
 }
 .video-embed iframe { width: 100%; height: 100%; border: none; display: block; }
 
+/* Preserve the map viewport while hiding archived viewer control panels. */
+.shimizu-figure { margin: 1.75rem 0; }
+.shimizu-map-crop { overflow: hidden; border-radius: 8px; background: #eef0f3; }
+.prose .shimizu-map-crop img {
+  display: block;
+  width: 131.578947%;
+  max-width: none;
+  height: auto;
+  margin: 0 0 0 -31.578947%;
+  border: 0;
+  border-radius: 0;
+}
+.prose .shimizu-map-crop--fused img { width: 129.032258%; margin-left: -29.032258%; }
+.shimizu-figure figcaption { margin-top: 0.65rem; font-size: 0.85rem; line-height: 1.6; color: var(--text-dim); }
+
 /* =====================================================
    ABOUT PAGE
    ===================================================== */

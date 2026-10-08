@@ -21,6 +21,11 @@ layout: default
     {% assign items = site.posts %}
   {% else %}
     {% assign items = site[page.collection] | sort: "date" | reverse %}
+    {% if page.collection == "portfolio" %}
+      {% assign featured_items = items | where: "featured", true %}
+      {% assign other_items = items | where_exp: "item", "item.featured != true" %}
+      {% assign items = featured_items | concat: other_items %}
+    {% endif %}
   {% endif %}
 
   {% if page.collection == "posts" %}
