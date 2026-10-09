@@ -9,7 +9,7 @@ permalink: /about/
   <aside class="about-sidebar">
     <img src="/assets/images/unnamed.png" alt="Avi Dube" class="about-avatar">
     <div class="about-name">Amikosh (Avi) Dube</div>
-    <div class="about-role">Drone Researcher @ CMU AirLab</div>
+    <div class="about-role">Graduate Research Assistant @ CMU AirLab</div>
     <div class="about-socials">
       <a href="https://www.linkedin.com/in/amikoshdube/" class="about-social-link" target="_blank" rel="noopener noreferrer">
         &#128279; LinkedIn
@@ -20,7 +20,7 @@ permalink: /about/
       <a href="https://www.youtube.com/c/Eagles1961Z" class="about-social-link" target="_blank" rel="noopener noreferrer">
         &#9654; YouTube
       </a>
-      <a href="/assets/downloads/Amikosh_Dube_Resume_2026.pdf" class="about-social-link" download>
+      <a href="/assets/downloads/Amikosh_Dube_Autonomy_Robotics_Resume.pdf" class="about-social-link" download>
         &#8659; Resume
       </a>
     </div>
@@ -28,36 +28,62 @@ permalink: /about/
 
   <div class="about-main" markdown="1">
 
-## Information
+## About Me
 
-Hey! I'm Avi — a Computer Engineering Master's student at **Carnegie Mellon University** and a Drone Researcher at **CMU AirLab**. My research sits at the intersection of physical AI and autonomous systems: integrating large language models, transformers, and vision systems to build robots that can reason about and act in the real world.
+Hey! I'm Avi — a **graduate research assistant at CMU AirLab** and a **Master's student in Computer and Civil Engineering at Carnegie Mellon University**, graduating in December 2026. I build autonomous systems that connect perception, planning, and control, with a focus on getting algorithms working in simulation and on real hardware.
 
-At AirLab I'm enhancing **AirStack** — an open-source drone simulation platform built on NVIDIA Isaac Sim — and building a drone solution to autonomously monitor excavation progress for Japanese construction firm **Shimizu**. Before CMU, I founded **Codex Laboratories** and created **SWARM**, a cloud-based multi-agent drone simulation platform adopted by MIT Lincoln Laboratory and research institutions worldwide.
+My work spans drone autonomy, adaptive flight control, computer vision, and machine learning. Across research, industry, and founding a company, I've built everything from embedded C++ controller frameworks to cloud-based multi-agent simulation platforms.
 
-Over three summers at **Saab**, I went from building acoustic sensor fusion models and Kafka data pipelines (2023), to designing photo-realistic Unreal Engine environments and computer vision systems for the US Navy's TSUNOMI project (2024), to training a **YOLOv11** object detection model on 10,000 synthetic images at **89% precision** and engineering a real-time asynchronous detection pipeline in Unreal Engine with C++ (2025). This past summer I was at **Aurora Flight Sciences (A Boeing Company)**, extending their DARPA-funded **FALCON** adaptive control framework from boats to quadrotors — building a swappable PX4 rate-controller library, tuning an adaptive observer-based controller, and designing closed-form control barrier functions for safe guidance — culminating in a live flight demonstration for DARPA.
+## Aurora Flight Sciences
 
-One highlight from CMU: as part of the Large Air Vehicle Development Course, our team designed, built, and flew the **largest drone ever constructed at Carnegie Mellon** — a dodecacopter with a custom carbon fiber airframe weighing ~140 lbs and delivering ~600 lbs of thrust. Seeing it fly after 5–6 hour days in the lab made every late night worth it.
+From **May to August 2026**, I was an **Autonomy Intern at Aurora Flight Sciences, a Boeing company**, working on the DARPA LINC-funded FALCON program. I extended adaptive control capabilities to quadrotors and built a swappable PX4 rate-controller architecture supporting PID, RSLQR, OBLTR, and AAOBLTR. The tuned system achieved **0.06–0.07 rad/s roll/pitch tracking error under disturbance**, and I led a live quadcopter demonstration for Boeing and DARPA stakeholders.
 
-When I'm not in lab or doing homework, you'll find me on the basketball court.
+I also built a **TensorRT-accelerated HLoc localization pipeline with YOLOv11-n**, eliminating reliance on AprilTag markers and delivering **3× more inliers and a 20% improvement in pose-estimate accuracy**. For obstacle avoidance, I formulated a closed-form control barrier function safety filter, validated in simulation.
+
+[Explore my Aurora internship]({{ '/portfolio/Aurora Internship/' | relative_url }})
+
+## Research at CMU AirLab
+
+At AirLab, I'm developing **informative semantic path planning and 3D mapping for Shimizu's construction-site surveys**. This work combines aerial sensing, object recognition, coverage planning, and excavation-surface analysis, enabling volumetric differencing accurate to **±5 cm**. I've also implemented multi-agent capability in **AirStack**, the lab's open-source drone simulation platform built on NVIDIA Isaac Sim.
+
+In our September 2026 HighBay tests, two drones flew separate survey missions and each observed every required coverage target on one battery. Their maps were then merged into a shared site representation.
+
+Another highlight: I helped design, build, and fly **CMU's largest university-built drone**, a roughly 140 lb dodecacopter with a custom carbon-fiber airframe and approximately 600 lb of thrust. The project received **GoAERO Stage 1 and University Innovation awards**.
+
+[See the Shimizu project and flight videos]({{ '/portfolio/AirLab/' | relative_url }})
+
+## Building Systems & Leading Teams
+
+From **May 2022 to August 2026**, I was **Founder and Technical Lead of Codex Labs LLC**, where I led development of **SWARMS**, a cloud-based drone simulation platform acquired by MIT Lincoln Laboratory. Alongside engineering, I handled customer outreach, product demonstrations, and platform strategy.
+
+Across **three summer internships at Saab (2023–2025)**, I worked on federated learning, sensor fusion, synthetic training data, and real-time vision systems. I trained a drone detector on **10,000 synthetic images with 89% precision on real-world data**, built an asynchronous C++ inference pipeline in Unreal Engine, and automated image annotation for model training.
+
+At **Purdue**, I led drone SWARMS research in SLAM and semantic obstacle avoidance using LiDAR and cameras, presenting the work four times at the Undergraduate Research Expo.
+
+## Beyond Flight
+
+My graduate projects also explore **diffusion models, reinforcement learning, and learning-based control**: a transformer-based image-editing backbone, PPO and SAC agents for Franka Kitchen manipulation, and a MuJoCo quadrotor simulator supporting learning-augmented MPC and neural Lyapunov certification. I placed in the **top 10% of CMU's deep-learning Kaggle competitions**.
+
+Robotics has been part of my life since VEX: I was a **four-time Worlds qualifier, World Quarter Finalist, and mentor**, with a team ranked in the world's top 25. Away from the lab and coursework, you'll usually find me on the basketball court.
 
 ## Education
 
-| Degree | Institution | Years |
+| Degree | Institution | Completion |
 |---|---|---|
-| M.S. Computer Engineering | Carnegie Mellon University | 2025 – 2026 |
-| B.E. Computer Engineering | Purdue University | 2021 – 2025 |
+| M.S. Computer and Civil Engineering | Carnegie Mellon University | Expected December 2026 |
+| B.S. Computer Engineering | Purdue University | May 2025 |
+
+At CMU, I'm a fully funded graduate research assistant with the Robotics Institute (Courtesy Student status), with a **3.8/4.0 GPA**.
 
 ## Experience
 
 | Role | Organization | Period |
 |---|---|---|
-| Drone Researcher | CMU AirLab | Aug 2025 – Present |
-| Founding Technical Lead | Codex Laboratories (SWARM) | May 2022 – Present |
-| Software Engineering Intern | Aurora Flight Sciences (Boeing) | May–Aug 2026 |
-| ML Software Engineering Intern | Saab, Inc. | May–Aug 2025 |
-| ML Software Intern | Saab | May–Aug 2024 |
-| ML Software Engineer Intern | Saab | May–Aug 2023 |
-| Drone SWARM Researcher | Purdue University | Aug 2021 – May 2025 |
+| Graduate Research Assistant | CMU AirLab | Aug 2025 – Present |
+| Autonomy Intern | Aurora Flight Sciences (Boeing) | May–Aug 2026 |
+| Founder and Technical Lead | Codex Labs LLC | May 2022 – Aug 2026 |
+| Machine Learning Software Engineering Intern | Saab | Summers 2023, 2024 & 2025 |
+| Lead Drone SWARMS Researcher | Purdue University | Aug 2021 – May 2025 |
 
 ## Contact Me
 

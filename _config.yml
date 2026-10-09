@@ -65,7 +65,7 @@ plugins:
 author:
   name   : "Avi Dube"
   avatar : "/assets/images/pfp3.jpg"
-  bio    : "Drone Researcher @ CMU AirLab. Founding Technical Lead @ Codex Labs. Incoming Aurora intern. M.S. ECE @ Carnegie Mellon."
+  bio    : "Graduate Research Assistant @ CMU AirLab. Former Autonomy Intern @ Aurora Flight Sciences. Founder of Codex Labs. M.S. Computer and Civil Engineering @ Carnegie Mellon."
   links:
     - label: "LinkedIn"
       url: "https://www.linkedin.com/in/amikoshdube/"
