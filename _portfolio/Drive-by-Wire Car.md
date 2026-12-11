@@ -4,7 +4,7 @@ organization: "CMU"
 field: "Embedded systems · 2026"
 cover_alt: "Our drive-by-wire car at night with its lights on and a pink tongue on the front bumper"
 title: "Drive-by-Wire Car on Dual CAN"
-excerpt: "We built a car that keeps steering and braking when a CAN bus fails. A shared clock synchronized the front and rear blinkers to within 2.5 µs."
+excerpt: "We built a car that keeps steering and braking when a CAN bus fails."
 date: 2026-12-10
 permalink: /portfolio/drive-by-wire-car/
 header:
