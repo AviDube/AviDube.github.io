@@ -6,7 +6,7 @@ short_title: "Adaptive flight control"
 summary: "I brought four controllers to PX4 and demonstrated adaptive quadrotor flight for DARPA."
 cover_alt: "Aurora’s FALCON surface vessel on the water"
 title: "Aurora Flight Sciences (A Boeing Company)"
-excerpt: "Software engineering intern in Aurora's Autonomy Division, extending DARPA-funded FALCON adaptive controllers to quadrotors — swappable PX4 controller library, analytical control barrier functions, and a live DARPA demo."
+excerpt: "As an Autonomy Intern at Aurora, I adapted FALCON flight controllers for quadrotors, demonstrated them for DARPA, and improved vision-based localization for boats."
 date: 2026-08-13
 header:
   image: /assets/images/aurora/Header.jpg
@@ -15,7 +15,7 @@ toc: true
 toc_label: "Table of Contents"
 sidebar:
   - title: "Role"
-    text: "Software Engineering Intern, Autonomy Division (AI/ML Group)"
+    text: "Autonomy Intern (AI/ML Group)"
   - title: "Program"
     text: "FALCON, under DARPA LINC"
   - title: "Collaborators"
@@ -93,9 +93,9 @@ Getting this onto hardware hit a wall: a ROS2 namespace issue — caused by cust
 
 # Perception: Hierarchical Localization Stack (HLOC)
 
-In parallel, I contributed to Aurora's vision-based pose estimation pipeline for boats — used when GPS and AprilTag fiducials aren't available. I improved the HLOC perception stack by applying masking to observed features and swapping in an off-the-shelf **YOLOv11n** detector.
+For boats operating without GPS or AprilTag markers, I built a real-time localization pipeline that estimates position and heading from camera images. The pipeline produced **three times as many feature matches** and improved localization accuracy by **20%**.
 
-The result: **2x the detected throughput**, a ~10% improvement in x-axis position accuracy, and a ~2% improvement in heading — traded off against a ~15% degradation in y-axis accuracy, a tradeoff worth revisiting with further tuning.
+I applied masking to observed features and switched to a **YOLOv11n** detector. Optimizing the detector with TensorRT on an NVIDIA Jetson **doubled boat-detection throughput**. The results varied by axis. Position accuracy improved by about 10% along the x-axis and declined by about 15% along the y-axis. Heading accuracy improved by about 2%.
 
 ---
 

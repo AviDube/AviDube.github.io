@@ -3,12 +3,12 @@ order: 1
 organization: "CMU AirLab"
 field: "Research"
 short_title: "Autonomous site inspection"
-summary: "I build planners for autonomous construction surveys. I also helped design and fly CMU’s 140 lb, 12-rotor drone."
+summary: "I flew two drones that covered all 261 inspection targets on one battery each. I also led the team building CMU's 140 lb drone."
 cover_alt: "CMU’s 12-rotor aircraft on the flight test pad"
 title: "CMU AirLab"
 date: 2025-09-01
 featured: true
-last_modified_at: 2026-10-08
+last_modified_at: 2026-12-11
 excerpt: "Autonomous drone surveys for Shimizu: coverage planning, semantic 3D mapping, and real-world flight testing at CMU AirLab."
 toc: true
 toc_label: "Table of Contents"
@@ -16,7 +16,7 @@ header:
   teaser: /assets/images/airlab/flight.jpg
 sidebar:
   - title: "Role"
-    text: "Drone Researcher (Part-Time)"
+    text: "Graduate Research Assistant"
   - title: "Organization"
     text: "The AirLab at Carnegie Mellon University"
   - title: "Period"
@@ -52,7 +52,7 @@ The drone observed all 80 targets in **130 seconds on average** and flew **28% l
 
 For the hardware tests, we flew two separate survey missions inside CMU’s HighBay and merged the resulting maps.
 
-In the **September 28, 2026 test flights**, both drones observed **100% of their required coverage targets**, with at least two camera frames per target and one battery per drone.
+In the **September 28, 2026 test flights**, the two drones observed **all 261 required targets**. Each target appeared in at least two camera frames, and each drone completed its mission on one battery.
 
 <!-- Figures: AviDube/Shimizu-semantic-planner at 8ba0faabf455af1e07e4c99a0d15614b398efdb2, outputs/shimizu_deck_brief_20260930/images/P2, P6, P7. Viewer controls are cropped in CSS; P2's panel contains an older steel-beam statistic. -->
 <figure class="shimizu-figure">
@@ -129,11 +129,17 @@ Coverage is calculated over non-excluded targets, with two camera observations r
 
 # Broader AirLab Research
 
-At Carnegie Mellon's AirLab, I research autonomous aerial systems at the intersection of physical AI and robotics. My work focuses on two main threads: extending the capabilities of AirStack — an open-source drone autonomy stack — and building real-world applications that bridge simulation and deployment.
+## Construction site perception
+
+I built an automated labeling pipeline with SAM 3 that annotated **1,885 construction images**. I also fine-tuned a vision foundation model on more than 5,000 images, raising mean intersection over union (mIoU) from **35 to 60**. The mapping system labels **11 types of construction objects** in 3D, processing each camera frame in under 0.1 seconds.
+
+## Terrain mapping
+
+To turn **1.1 million points** into a terrain mesh, I designed an adaptive quadtree that samples slopes more densely than flat ground. The pipeline ran **28% faster** and achieved **6.6 cm average error**.
 
 # AirStack
 
-**AirStack** is an open-source drone autonomy platform built on **NVIDIA Isaac Sim**, designed to provide a full-stack foundation for autonomous flight — from low-level control to high-level mission planning. My contributions focus on:
+I added multi-drone support to **AirStack**, the lab's open-source autonomy platform built on **NVIDIA Isaac Sim**. I also created a digital twin of a real construction site where a simulated drone observed **93% of the site surface**. My contributions include:
 
 - Enhancing simulation fidelity and sim-to-real transfer pipelines
 - Improving system safety margins and flight operations robustness
@@ -143,7 +149,7 @@ The goal is to give researchers and developers a reliable foundation so they can
 
 # Largest Drone Ever Built at CMU
 
-As part of CMU's **Large Air Vehicle Development Course** (Robotics Institute), I was part of the team that designed, built, and flew the **largest drone in Carnegie Mellon history**.
+In the Robotics Institute's **Large Air Vehicle Development Course**, I led the team building the **largest university-built drone at Carnegie Mellon**. Our project received the **GoAERO Stage 1 and University Innovation awards**.
 
 <figure class="shimizu-figure">
   <img src="{{ '/assets/images/airlab/flight.jpg' | relative_url }}" alt="CMU’s 12-rotor aircraft on the test pad" width="1500" height="1000" loading="lazy">

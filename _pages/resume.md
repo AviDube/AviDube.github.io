@@ -6,17 +6,21 @@ excerpt: Download Avi Dube’s resume for robotics, software engineering, or mac
 resumes:
   - title: Autonomy & Robotics
     file: Amikosh_Dube_Autonomy_Robotics_Resume.pdf
-    description: Flight control, perception, and motion planning
+    version: e9a8f524e5
+    description: Autonomous flight, 3D mapping, and coverage planning
   - title: Software Engineering
     file: Amikosh_Dube_Resume_SWE_General.pdf
-    description: Embedded C++, distributed systems, and real-time software
+    version: efb2b84d3c
+    description: Real-time C++, distributed systems, and embedded control
   - title: Machine Learning
     file: Amikosh_Dube_Resume_ML_DL.pdf
-    description: Computer vision, reinforcement learning, and diffusion models
+    version: 1d3fd8976a
+    description: Computer vision, robot video prediction, and diffusion models
 ---
 <div class="resumes">
   {% for resume in page.resumes %}
-  {% assign url = '/assets/downloads/' | append: resume.file | relative_url %}
+  {% assign url = '/assets/downloads/' | append: resume.file | relative_url | append: '?v=' | append: resume.version %}
+  {% if forloop.first %}{% assign preview_url = url %}{% endif %}
   <div class="resume">
     <div>
       <h2>{{ resume.title | escape }}</h2>
@@ -30,7 +34,7 @@ resumes:
 
 <div class="preview">
   <h2>Autonomy &amp; Robotics</h2>
-  <object data="{{ '/assets/downloads/' | append: page.resumes.first.file | relative_url }}" type="application/pdf" aria-label="Autonomy and Robotics resume">
+  <object data="{{ preview_url }}" type="application/pdf" aria-label="Autonomy and Robotics resume">
     <p>Use the PDF links above to read or download the resume.</p>
   </object>
 </div>

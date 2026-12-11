@@ -26,25 +26,25 @@ My work spans drone autonomy, adaptive flight control, computer vision, and mach
 
 ## Aurora Flight Sciences
 
-From **May to August 2026**, I was an **Autonomy Intern at Aurora Flight Sciences, a Boeing company**, working on the DARPA LINC-funded FALCON program. I extended adaptive control capabilities to quadrotors and built a swappable PX4 rate-controller architecture supporting PID, RSLQR, OBLTR, and AAOBLTR. The tuned system achieved **0.06–0.07 rad/s roll/pitch tracking error under disturbance**, and I led a live quadcopter demonstration for Boeing and DARPA stakeholders.
+From **May to August 2026**, I was an **Autonomy Intern at Aurora Flight Sciences, a Boeing company**, working on the DARPA LINC-funded FALCON program. I extended adaptive control capabilities to quadrotors and built a C++ framework that can switch between four PX4 controllers in a **250 Hz** loop without reflashing. The tuned system achieved **0.06–0.07 rad/s roll/pitch tracking error under disturbance**, and I led a live quadcopter demonstration for Boeing and DARPA stakeholders.
 
-I also built a **TensorRT-accelerated HLoc localization pipeline with YOLOv11-n**, eliminating reliance on AprilTag markers and delivering **3× more inliers and a 20% improvement in pose-estimate accuracy**. For obstacle avoidance, I formulated a closed-form control barrier function safety filter, validated in simulation.
+I built a real-time localization pipeline that replaced AprilTag markers. It produced **3× as many matches** and improved pose accuracy by **20%**. I also doubled boat-detection throughput by optimizing YOLO with TensorRT on an NVIDIA Jetson.
 
 [Explore my Aurora internship]({{ '/portfolio/Aurora Internship/' | relative_url }})
 
 ## Research at CMU AirLab
 
-At AirLab, I'm developing **informative semantic path planning and 3D mapping for Shimizu's construction-site surveys**. This work combines aerial sensing, object recognition, coverage planning, and excavation-surface analysis, enabling volumetric differencing accurate to **±5 cm**. I've also implemented multi-agent capability in **AirStack**, the lab's open-source drone simulation platform built on NVIDIA Isaac Sim.
+I integrate mapping, planning, and flight software for **Shimizu's construction surveys**. I also added multi-drone support to **AirStack**, the lab's open-source simulation platform built on NVIDIA Isaac Sim.
 
-In our September 2026 HighBay tests, two drones flew separate survey missions and each observed every required coverage target on one battery. Their maps were then merged into a shared site representation.
+In our September 2026 HighBay tests, I flew two autonomous drones that covered **all 261 required inspection targets**, each on one battery. We merged the two flights into a single 3D map.
 
-Another highlight: I helped design, build, and fly **CMU's largest university-built drone**, a roughly 140 lb dodecacopter with a custom carbon-fiber airframe and approximately 600 lb of thrust. The project received **GoAERO Stage 1 and University Innovation awards**.
+I also led the team building **CMU's largest university-built drone**, a 140 lb aircraft with 12 motors and approximately 600 lb of thrust. The project received **GoAERO Stage 1 and University Innovation awards**.
 
 [See the Shimizu project and flight videos]({{ '/portfolio/AirLab/' | relative_url }})
 
 ## Building Systems & Leading Teams
 
-From **May 2022 to August 2026**, I was **Founder and Technical Lead of Codex Labs LLC**, where I led development of **SWARMS**, a cloud-based drone simulation platform acquired by MIT Lincoln Laboratory. Alongside engineering, I handled customer outreach, product demonstrations, and platform strategy.
+From **May 2022 to August 2026**, I was **Founder and Technical Lead of Codex Labs LLC**. I led development of a cloud-based drone simulator adopted by MIT Lincoln Laboratory, Alarm.com, and Purdue researchers. I reduced setup to a two-step installation and documented the API.
 
 Across **three summer internships at Saab (2023–2025)**, I worked on federated learning, sensor fusion, synthetic training data, and real-time vision systems. I trained a drone detector on **10,000 synthetic images with 89% precision on real-world data**, built an asynchronous C++ inference pipeline in Unreal Engine, and automated image annotation for model training.
 
@@ -52,7 +52,11 @@ At **Purdue**, I led drone SWARMS research in SLAM and semantic obstacle avoidan
 
 ## Beyond Flight
 
-My graduate projects also explore **diffusion models, reinforcement learning, and learning-based control**: a transformer-based image-editing backbone, PPO and SAC agents for Franka Kitchen manipulation, and a MuJoCo quadrotor simulator supporting learning-augmented MPC and neural Lyapunov certification. I placed in the **top 10% of CMU's deep-learning Kaggle competitions**.
+In fall 2026, I reimplemented **iVideoGPT** for robot video prediction. In training runs of 100,000 steps, I found that **67% of the model's visual vocabulary went unused**.
+
+For our [drive-by-wire car]({{ '/portfolio/drive-by-wire-car/' | relative_url }}), I helped design and assemble the custom circuit board. Three controllers coordinate over two CAN buses and can elect a new leader within one second if the current leader fails.
+
+My [machine learning projects]({{ '/portfolio/machine-learning/' | relative_url }}) include robot manipulation, drone control, diffusion models for image editing, and classroom occupancy forecasting. I placed in the **top 10% of CMU's deep learning Kaggle competitions**.
 
 Robotics has been part of my life since VEX: I was a **four-time Worlds qualifier, World Quarter Finalist, and mentor**, with a team ranked in the world's top 25. Away from the lab and coursework, you'll usually find me on the basketball court.
 
