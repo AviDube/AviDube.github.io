@@ -1,11 +1,16 @@
 ---
+order: 5
+organization: "CMU"
+field: "Machine learning"
+short_title: "Robot learning & vision"
+summary: "Four graduate projects covering robot manipulation, quadrotor control, diffusion models, and occupancy forecasting."
+cover_alt: "Image editing results from the diffusion project"
 title: "Machine Learning at CMU"
 excerpt: "Four graduate ML projects from CMU: robotic RL in Franka Kitchen, learning MPC dynamics and neural Lyapunov certificates for drones, U-ViT diffusion backbone for image editing, and occupancy forecasting for smart classrooms."
 date: 2026-05-01
 permalink: /portfolio/machine-learning/
 header:
-  image: /assets/images/trainedalgo.PNG
-  teaser: /assets/images/ML.PNG
+  teaser: /assets/images/classProjects/fig4.png
 toc: true
 toc_label: "Table of Contents"
 sidebar:
@@ -62,13 +67,13 @@ The default observation is a 59-dimensional vector including full proprioceptive
 
 This improved sample efficiency for PPO (faster early convergence, similar final performance) and stabilized SAC training. For model-based CEM, the reduced representation increased variance in the learned dynamics model, which degraded long-term performance.
 
-<video width="100%" autoplay muted loop playsinline>
+<video width="100%" controls muted playsinline preload="metadata">
   <source src="/assets/images/classProjects/ppo_full_dim_new_rewards.mp4" type="video/mp4">
 </video>
 
 PPO with Reduced Dim and New Rewards
 
-<video width="100%" autoplay muted loop playsinline>
+<video width="100%" controls muted playsinline preload="metadata">
   <source src="/assets/images/classProjects/sac_reduced_dim_new_rewards.mp4" type="video/mp4">
 </video>
 
@@ -108,7 +113,7 @@ The controller settled to the hover reference with no overshoot and near-zero st
 > *Benchmark sweeps of the NMPC controller across multiple reference trajectories.*
 
 
-<iframe width="100%" height="400" src="https://drive.google.com/file/d/122M00Ca_X8sNzw8CDXFTDdS3ckItGLKK/preview" frameborder="0" allowfullscreen></iframe>
+<iframe title="Quadrotor simulation" loading="lazy" width="100%" height="400" src="https://drive.google.com/file/d/122M00Ca_X8sNzw8CDXFTDdS3ckItGLKK/preview" frameborder="0" allowfullscreen></iframe>
 
 
 ## Neural Lyapunov Certification

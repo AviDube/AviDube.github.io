@@ -1,0 +1,21 @@
+---
+layout: page
+---
+{% case page.group_by %}
+  {% when 'years' %}
+    {% assign groups = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+    {% for year in groups %}
+      <h2 id="{{ year.name }}">{{ year.name }}</h2>
+      {% for post in year.items %}
+        <p><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></p>
+      {% endfor %}
+    {% endfor %}
+  {% else %}
+    {% assign groups = site[page.group_by] | sort %}
+    {% for group in groups %}
+      <h2 id="{{ group.first | slugify }}">{{ group.first | escape }}</h2>
+      {% for post in group.last %}
+        <p><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></p>
+      {% endfor %}
+    {% endfor %}
+{% endcase %}

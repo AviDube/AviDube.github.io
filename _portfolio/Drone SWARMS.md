@@ -1,4 +1,10 @@
 ---
+order: 3
+organization: "Codex Labs"
+field: "Simulation"
+short_title: "SWARM"
+summary: "I led development of a cloud simulator for multi-drone missions used by MIT Lincoln Laboratory and Purdue."
+cover_alt: "Simulated drones flying through a mountain valley"
 title: "SWARM"
 date: 2022-08-25
 excerpt: "Founded Codex Laboratories and built SWARM — a cloud-based multi-agent drone simulation platform adopted by MIT Lincoln Laboratory, Alarm.com, and research institutions worldwide."
@@ -6,14 +12,14 @@ toc: true
 toc_label: "Table of Contents"
 header:
   image: /assets/images/SWARMS_Main.PNG
-  teaser: /assets/images/SWARMS_App.jpg
+  teaser: /assets/images/airsimdrones.png
 sidebar:
   - title: "Role"
     text: "Founding Technical Lead"
   - title: "Organization"
     text: "Codex Laboratories · Purdue University"
   - title: "Period"
-    text: "May 2022 – Present"
+    text: "May 2022 – Aug 2026"
   - title: "Adopted By"
     text: "MIT Lincoln Laboratory · Alarm.com · Purdue Research"
 gallery:

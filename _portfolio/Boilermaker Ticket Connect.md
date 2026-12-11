@@ -1,4 +1,10 @@
 ---
+order: 7
+organization: "Purdue"
+field: "Software"
+short_title: "Boilermaker Ticket Connect"
+summary: "I built a Discord marketplace with automated student verification for more than 600 members."
+cover_alt: "Boilermaker Ticket Connect logo"
 title: "Boilermaker Ticket Connect"
 date: 2025-02-01
 excerpt: "A New Easy and Secure Way to Sell and Buy Purdue Student Section Tickets"
@@ -10,7 +16,7 @@ sidebar:
   - title: "Role"
     text: "Founder / Developer"
   - title: "Responsibilities"
-    text: "Building and mainting the discord server, bot, and marketing."
+    text: "Building and maintaining the discord server, bot, and marketing."
 ---
 
 # The Goal

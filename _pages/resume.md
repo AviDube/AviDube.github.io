@@ -1,32 +1,36 @@
 ---
 layout: page
-title: "Resume"
+title: Resume
 permalink: /resume/
+excerpt: Download Avi Dube’s resume for robotics, software engineering, or machine learning roles.
+resumes:
+  - title: Autonomy & Robotics
+    file: Amikosh_Dube_Autonomy_Robotics_Resume.pdf
+    description: Flight control, perception, and motion planning
+  - title: Software Engineering
+    file: Amikosh_Dube_Resume_SWE_General.pdf
+    description: Embedded C++, distributed systems, and real-time software
+  - title: Machine Learning
+    file: Amikosh_Dube_Resume_ML_DL.pdf
+    description: Computer vision, reinforcement learning, and diffusion models
 ---
-
-Choose the resume that best matches your interests:
-
-- [Autonomy & Robotics]({{ '/assets/downloads/Amikosh_Dube_Autonomy_Robotics_Resume.pdf' | relative_url }}) — flight control, perception, planning, and robotics research.
-- [Software Engineering]({{ '/assets/downloads/Amikosh_Dube_Resume_SWE_General.pdf' | relative_url }}) — embedded C++, distributed systems, and real-time software.
-- [Machine Learning & Deep Learning]({{ '/assets/downloads/Amikosh_Dube_Resume_ML_DL.pdf' | relative_url }}) — diffusion models, reinforcement learning, computer vision, and ML systems.
-
-The Autonomy & Robotics version is previewed below.
-
-<div class="resume-actions">
-  <a href="/assets/downloads/Amikosh_Dube_Autonomy_Robotics_Resume.pdf" class="resume-download" download>
-    &#8659; Download PDF
-  </a>
-  <span class="resume-note">Opens inline below &mdash; or download for the full version.</span>
+<div class="resumes">
+  {% for resume in page.resumes %}
+  {% assign url = '/assets/downloads/' | append: resume.file | relative_url %}
+  <div class="resume">
+    <div>
+      <h2>{{ resume.title | escape }}</h2>
+      <p>{{ resume.description }}</p>
+    </div>
+    <a class="text-link" href="{{ url }}" target="_blank" rel="noopener" aria-label="Open {{ resume.title | escape }} PDF in a new tab">Open PDF {% include icon.html name="out" %}</a>
+    <a class="btn secondary" href="{{ url }}" download aria-label="Download {{ resume.title | escape }} PDF">{% include icon.html name="download" %} Download</a>
+  </div>
+  {% endfor %}
 </div>
 
-<div class="resume-embed-container">
-  <object
-    data="/assets/downloads/Amikosh_Dube_Autonomy_Robotics_Resume.pdf"
-    type="application/pdf"
-    class="resume-embed">
-    <p style="padding:2rem; color:var(--text-dim); text-align:center;">
-      PDF preview not available on this device. &nbsp;
-      <a href="/assets/downloads/Amikosh_Dube_Autonomy_Robotics_Resume.pdf">Click here to download.</a>
-    </p>
+<div class="preview">
+  <h2>Autonomy &amp; Robotics</h2>
+  <object data="{{ '/assets/downloads/' | append: page.resumes.first.file | relative_url }}" type="application/pdf" aria-label="Autonomy and Robotics resume">
+    <p>Use the PDF links above to read or download the resume.</p>
   </object>
 </div>

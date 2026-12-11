@@ -1,4 +1,10 @@
 ---
+order: 1
+organization: "CMU AirLab"
+field: "Research"
+short_title: "Autonomous site inspection"
+summary: "I build planners for autonomous construction surveys. I also helped design and fly CMU’s 140 lb, 12-rotor drone."
+cover_alt: "CMU’s 12-rotor aircraft on the flight test pad"
 title: "CMU AirLab"
 date: 2025-09-01
 featured: true
@@ -7,7 +13,7 @@ excerpt: "Autonomous drone surveys for Shimizu: coverage planning, semantic 3D m
 toc: true
 toc_label: "Table of Contents"
 header:
-  teaser: /assets/images/airlab/airlab.jpg
+  teaser: /assets/images/airlab/flight.jpg
 sidebar:
   - title: "Role"
     text: "Drone Researcher (Part-Time)"
@@ -19,11 +25,34 @@ sidebar:
     text: "NVIDIA Isaac Sim · AirStack · ArduPilot · C++ · Python"
 ---
 
+# Inspecting a construction site
+
+After heavy rain, a site engineer might want a map of exposed soil and a closer look at the walls of a dig. A drone can see much of the floor from above, but a pile of soil can hide part of a wall. Where should it fly next to get the missing view?
+
+At Carnegie Mellon’s AirLab, I work on aerial inspection for Shimizu. The drone builds a 3D map as it flies. A useful view depends on the surface. For soil, a close, steep view helps with volume estimates. For a wall, the drone needs to see the face from the side. For an excavator, the frame should include the ground between the machine and the edge of the dig.
+
+## Choosing the next view
+
+The planner groups targets by which ones the camera can see from each candidate position. It weighs the value of newly visible targets against the time it takes to get there. Then it orders those views so the drone sees important surfaces early, even if the flight ends before the survey is complete. It revises the route as new geometry comes into view.
+
+I’m also exploring whether a language or vision-language model can help prioritize regions. For example, a visible steel beam might continue behind a column. A model can suggest looking there. The geometric planner chooses feasible viewpoints and paths, and only camera observations count toward coverage.
+
+## Excavation simulation
+
+We tested the flight software in Isaac Sim on a reconstruction of a real excavation. Each run allowed **180 seconds to observe 80 targets** in one region. Both planners could fly through waypoints without stopping. The comparison used equal target weights to isolate the effect of route planning.
+
+| Planner | Runs with full coverage | Mean distance flown |
+| --- | --- | --- |
+| Greedy next view | 0 of 5 | 78.3 m |
+| Replanned tour | 5 of 5 | 56.2 m |
+
+The drone observed all 80 targets in **130 seconds on average** and flew **28% less distance** than it did with the greedy planner. These preliminary results measure route planning in simulation. The effect of model-guided region selection is still under evaluation.
+
 # Shimizu: Autonomous Site Survey & Mapping
 
-At Carnegie Mellon's AirLab, I'm developing autonomous aerial survey capabilities for **Shimizu**, a Japanese construction firm. The broader goal is to monitor excavation progress and turn aerial observations into useful site-level information. My work so far brings together **coverage-driven flight planning, semantic 3D mapping, and real-world flight testing** in CMU's HighBay.
+For the hardware tests, we flew two separate survey missions inside CMU’s HighBay and merged the resulting maps.
 
-In the **September 28, 2026 test flights**, both drones observed **100% of their required coverage targets**, with at least two camera frames per target and one battery per drone. The drones flew separately, and their maps were merged afterwards into one site map.
+In the **September 28, 2026 test flights**, both drones observed **100% of their required coverage targets**, with at least two camera frames per target and one battery per drone.
 
 <!-- Figures: AviDube/Shimizu-semantic-planner at 8ba0faabf455af1e07e4c99a0d15614b398efdb2, outputs/shimizu_deck_brief_20260930/images/P2, P6, P7. Viewer controls are cropped in CSS; P2's panel contains an older steel-beam statistic. -->
 <figure class="shimizu-figure">
@@ -59,7 +88,7 @@ A simulation of the mesh in AirStack, complementing the real-world flight and ma
 
 The drone gathers camera images, geometry, and position data while a ground-station laptop updates the maps, selects the next viewpoint, and plans an obstacle-avoiding path. Data passes over Wi-Fi, and the drone executes the planned path. After each flight attempt, the system updates coverage and repeats until all required targets have been observed.
 
-The flight platform is a **ModalAI Starling 2 Max with an added Livox LiDAR**. RayFronts provides open-vocabulary semantic mapping on the ground station. A pilot handles takeoff and landing and can take over during the mission; autonomous movement begins after the operator enables it.
+The flight platform is a **ModalAI Starling 2 Max with an added Livox LiDAR**. The LiDAR sits beneath the airframe on a 30° mount. We use the forward field of view for planning and the lower region for odometry. RayFronts provides open-vocabulary semantic mapping on the ground station. A pilot handles takeoff and landing and can take over during the mission; autonomous movement begins after the operator enables it.
 
 ## Coverage-Driven Viewpoint Planning
 
@@ -116,12 +145,17 @@ The goal is to give researchers and developers a reliable foundation so they can
 
 As part of CMU's **Large Air Vehicle Development Course** (Robotics Institute), I was part of the team that designed, built, and flew the **largest drone in Carnegie Mellon history**.
 
+<figure class="shimizu-figure">
+  <img src="{{ '/assets/images/airlab/flight.jpg' | relative_url }}" alt="CMU’s 12-rotor aircraft on the test pad" width="1500" height="1000" loading="lazy">
+  <figcaption>Our 12-rotor aircraft on the flight test pad.</figcaption>
+</figure>
+
 {% include video id="YxfsG7Sj5Kc" provider="youtube" %}
 
-**The platform:** a dodecacopter (12-motor) with a custom carbon fiber airframe  
-**Weight:** ~140 lbs  
-**Thrust:** ~600 lbs  
-**First flight:** September 30th — on deadline  
+**The platform:** a dodecacopter (12-motor) with a custom carbon fiber airframe
+**Weight:** ~140 lbs
+**Thrust:** ~600 lbs
+**First flight:** September 30th — on deadline
 
 The project covered the full engineering stack:
 

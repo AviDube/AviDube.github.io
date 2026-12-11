@@ -1,10 +1,16 @@
 ---
+order: 2
+organization: "Aurora Flight Sciences"
+field: "Controls"
+short_title: "Adaptive flight control"
+summary: "I brought four controllers to PX4 and demonstrated adaptive quadrotor flight for DARPA."
+cover_alt: "Aurora’s FALCON surface vessel on the water"
 title: "Aurora Flight Sciences (A Boeing Company)"
 excerpt: "Software engineering intern in Aurora's Autonomy Division, extending DARPA-funded FALCON adaptive controllers to quadrotors — swappable PX4 controller library, analytical control barrier functions, and a live DARPA demo."
 date: 2026-08-13
 header:
   image: /assets/images/aurora/Header.jpg
-  teaser: /assets/images/aurora/AuroraLogo.png
+  teaser: /assets/images/aurora/Header.jpg
 toc: true
 toc_label: "Table of Contents"
 sidebar:
@@ -31,7 +37,7 @@ By the end of the summer, this work included a swappable rate-controller library
 | Workstream | Summary | Status |
 |---|---|---|
 | PX4 Debugging | Diagnosed and resolved an issue in the prior figure-8 implementation | ✅ Fixed |
-| Analyzation Tooling | Built Foxglove tools; iterated RViz → full 3D replay | ✅ Complete |
+| Analysis Tooling | Built Foxglove tools; iterated RViz → full 3D replay | ✅ Complete |
 | Controller Library | Implemented PID, RSLQR, OBLTR, AAOBLTR behind a swappable interface | ✅ Flying on HW |
 | AAOBLTR Tuning | Tuned the adaptive observer-based controller | ✅ Stable flight |
 | DARPA Demo | Live demonstration of AAOBLTR | ✅ July 22 |
@@ -44,7 +50,7 @@ By the end of the summer, this work included a swappable rate-controller library
 
 Before extending anything, I had to get the existing figure-8 mission implementation working again — diagnosing and fixing a bug in the prior team's PX4 integration. This became the regression baseline for everything that followed.
 
-## Foxglove Analyzation Tooling
+## Foxglove Analysis Tooling
 
 Understanding *why* a controller misbehaves on real hardware requires seeing the data, not just the numbers. I built a series of Foxglove-based analysis tools, iterating from a raw 2D trajectory plot up to a full synchronized 3D replay with per-axis torque and rate-error traces.
 

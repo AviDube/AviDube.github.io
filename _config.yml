@@ -1,14 +1,12 @@
 # Site settings
 title: Avi Dube
+url: "https://avidube.github.io"
 title_separator: "-"
-subtitle: Drone Researcher @ AirLab · M.S. ECE @ Carnegie Mellon University
-logo: "assets/images/logo.PNG"
+subtitle: Robotics & Autonomy Engineer
 email: dubea@purdue.edu
 description: >-
-  Portfolio of Amikosh (Avi) Dube — Drone Researcher at CMU AirLab, Founding
-  Technical Lead of Codex Laboratories (SWARM), and M.S. Computer Engineering
-  student at Carnegie Mellon University. Specializing in physical AI, autonomous
-  systems, and robotics.
+  Avi Dube is a robotics and autonomy engineer at Carnegie Mellon’s AirLab
+  working on perception, motion planning, simulation, and flight control.
 github_username: AviDube
 
 # Build settings
@@ -53,6 +51,14 @@ defaults:
 permalink: /:categories/:title/
 paginate: 5
 paginate_path: /_pages/page:num/
+
+exclude:
+  - 404.html
+  - WING_INTERVIEW_DECK.pptx
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
 
 include:
   - _pages

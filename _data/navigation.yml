@@ -1,7 +1,9 @@
 main:
-  - title: "Portfolio"
+  - title: Home
+    url: /
+  - title: Work
     url: /portfolio/
-  - title: "About Me"
+  - title: About
     url: /about/
-  - title: "Resume"
+  - title: Resume
     url: /resume/

@@ -1,8 +1,7 @@
 ---
-title: "Portfolio"
+title: Work
 layout: collection
 permalink: /portfolio/
 collection: portfolio
+excerpt: Aerial robotics, flight simulation, machine learning, and software projects by Avi Dube.
 ---
-
-A collection of projects I've built and researched over the years — from autonomous drone systems to machine learning and robotics.

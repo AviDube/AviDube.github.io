@@ -1,10 +1,16 @@
 ---
+order: 4
+organization: "Saab"
+field: "Perception"
+short_title: "Real-time drone detection"
+summary: "I trained a detector on 10,000 synthetic images and measured 89% precision on real drone imagery."
+cover_alt: "Ships at sea"
 title: "Saab Internships"
 excerpt: "Three summers at Saab building ML pipelines, computer vision systems, and real-time detection engines for defense and aerospace applications."
 date: 2025-08-15
 header:
   image: /assets/images/navyfleet.png
-  teaser: /assets/images/saablogo.jpg
+  teaser: /assets/images/navyfleet.png
 toc: true
 toc_label: "Table of Contents"
 sidebar:

@@ -1,0 +1,8 @@
+<a class="project" href="{{ project.url | relative_url }}">
+  <div class="cover {{ project.field | slugify }}">
+    <img src="{{ project.header.teaser | relative_url }}" alt="{{ project.cover_alt | escape }}"{% if forloop.index > 3 %} loading="lazy"{% endif %}>
+  </div>
+  <div class="kicker">{{ project.organization }} <span>/</span> {{ project.field }}</div>
+  <h3>{{ project.short_title | default: project.title | escape }} {% include icon.html name='out' %}</h3>
+  <p>{{ project.summary | default: project.excerpt | strip_html | escape }}</p>
+</a>

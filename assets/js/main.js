@@ -1,83 +1,49 @@
-// Mobile nav toggle
-const navToggle = document.getElementById('navToggle');
-const navLinks  = document.getElementById('navLinks');
+const toggle = document.querySelector('.nav-toggle');
+const menu = document.querySelector('#menu');
 
-if (navToggle && navLinks) {
-  navToggle.addEventListener('click', () => {
-    const open = navLinks.classList.toggle('open');
-    navToggle.classList.toggle('open', open);
-    navToggle.setAttribute('aria-expanded', open);
-  });
-
-  navLinks.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      navToggle.classList.remove('open');
-    });
-  });
-
-  document.addEventListener('click', (e) => {
-    if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) {
-      navLinks.classList.remove('open');
-      navToggle.classList.remove('open');
-    }
-  });
+function showMenu(open) {
+  toggle.setAttribute('aria-expanded', String(open));
+  menu.classList.toggle('open', open);
 }
 
-// Navbar scroll effect
-const navbar = document.getElementById('navbar');
-if (navbar) {
-  const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 20);
-  window.addEventListener('scroll', onScroll, { passive: true });
-}
-
-// Scroll reveal
-const revealObserver = new IntersectionObserver(
-  (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
-  { threshold: 0, rootMargin: '0px 0px -40px 0px' }
-);
-document.querySelectorAll('.fade-in').forEach(el => revealObserver.observe(el));
-
-// Auto-build TOC from content headings
-function buildTOC() {
-  const tocList = document.getElementById('toc-list');
-  const content  = document.querySelector('.single-content .prose');
-  if (!tocList || !content) return;
-
-  const headings = content.querySelectorAll('h1, h2, h3');
-  if (!headings.length) {
-    const toc = document.querySelector('.toc');
-    if (toc) toc.style.display = 'none';
-    return;
+toggle.hidden = false;
+toggle.addEventListener('click', () => showMenu(!menu.classList.contains('open')));
+document.addEventListener('click', event => {
+  if (!toggle.contains(event.target)) showMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.classList.contains('open')) {
+    showMenu(false);
+    toggle.focus();
   }
+});
+document.addEventListener('focusin', event => {
+  if (!event.target.closest('.nav')) showMenu(false);
+});
 
-  headings.forEach((h, i) => {
-    if (!h.id) h.id = 'heading-' + i;
-    const li = document.createElement('li');
-    const indent = h.tagName === 'H3' ? '1.25rem' : h.tagName === 'H2' ? '0.5rem' : '0';
-    li.style.paddingLeft = indent;
-    li.innerHTML = `<a href="#${h.id}">${h.textContent}</a>`;
-    tocList.appendChild(li);
+// Only primary sections go into the index, keeping long projects scannable.
+const toc = document.querySelector('.toc');
+if (toc) {
+  const headings = Array.from(document.querySelectorAll('.article h2[id]'));
+  const links = headings.map(heading => {
+    const link = document.createElement('a');
+    link.textContent = heading.textContent;
+    link.href = '#' + heading.id;
+    toc.append(link);
+    return link;
   });
+  if (links.length) {
+    toc.hidden = false;
+    let active;
+    function updateSection() {
+      const current = headings.reduce((index, h, i) =>
+        h.getBoundingClientRect().top <= 100 ? i : index, 0);
+      if (active === links[current]) return;
+      if (active) active.removeAttribute('aria-current');
+      active = links[current];
+      active.setAttribute('aria-current', 'location');
+    }
+    updateSection();
+    window.addEventListener('scroll', updateSection, { passive: true });
+  }
 }
-
-buildTOC();
-
-// Active TOC link on scroll
-function activeTOC() {
-  const links = document.querySelectorAll('.toc-list a');
-  if (!links.length) return;
-
-  const onScroll = () => {
-    let current = '';
-    document.querySelectorAll('.single-content .prose h1, .single-content .prose h2, .single-content .prose h3')
-      .forEach(h => { if (window.scrollY >= h.offsetTop - 100) current = h.id; });
-    links.forEach(a => {
-      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
-    });
-  };
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-}
-
-activeTOC();

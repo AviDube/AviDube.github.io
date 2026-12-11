@@ -11,26 +11,16 @@ permalink: /about/
     <div class="about-name">Amikosh (Avi) Dube</div>
     <div class="about-role">Graduate Research Assistant @ CMU AirLab</div>
     <div class="about-socials">
-      <a href="https://www.linkedin.com/in/amikoshdube/" class="about-social-link" target="_blank" rel="noopener noreferrer">
-        &#128279; LinkedIn
-      </a>
-      <a href="https://github.com/AviDube" class="about-social-link" target="_blank" rel="noopener noreferrer">
-        &#128196; GitHub
-      </a>
-      <a href="https://www.youtube.com/c/Eagles1961Z" class="about-social-link" target="_blank" rel="noopener noreferrer">
-        &#9654; YouTube
-      </a>
-      <a href="/assets/downloads/Amikosh_Dube_Autonomy_Robotics_Resume.pdf" class="about-social-link" download>
-        &#8659; Resume
-      </a>
+      {% for link in site.author.links %}
+      <a href="{{ link.url }}">{{ link.label }} {% include icon.html name='out' %}</a>
+      {% endfor %}
+      <a href="{{ '/resume/' | relative_url }}">Resume {% include icon.html name='arrow' %}</a>
     </div>
   </aside>
 
   <div class="about-main" markdown="1">
 
-## About Me
-
-Hey! I'm Avi — a **graduate research assistant at CMU AirLab** and a **Master's student in Computer and Civil Engineering at Carnegie Mellon University**, graduating in December 2026. I build autonomous systems that connect perception, planning, and control, with a focus on getting algorithms working in simulation and on real hardware.
+I'm Avi, a **graduate research assistant at CMU AirLab** and a **Master's student in Computer and Civil Engineering at Carnegie Mellon University**, graduating in December 2026. I build autonomous systems that connect perception, planning, and control, with a focus on getting algorithms working in simulation and on real hardware.
 
 My work spans drone autonomy, adaptive flight control, computer vision, and machine learning. Across research, industry, and founding a company, I've built everything from embedded C++ controller frameworks to cloud-based multi-agent simulation platforms.
 
@@ -88,7 +78,6 @@ At CMU, I'm a fully funded graduate research assistant with the Robotics Institu
 ## Contact Me
 
 <div class="contact-form">
-  <div class="contact-form-title">Send a Message</div>
   <form action="https://formspree.io/f/xqkjeedp" method="POST">
     <div class="form-row">
       <div class="form-group">
@@ -104,7 +93,7 @@ At CMU, I'm a fully funded graduate research assistant with the Robotics Institu
       <label class="form-label" for="contact-message">Message</label>
       <textarea class="form-textarea" id="contact-message" name="message" placeholder="What's on your mind?" required></textarea>
     </div>
-    <button type="submit" class="btn btn-primary">Send Message</button>
+    <button type="submit" class="btn primary">Send Message</button>
   </form>
 </div>
 

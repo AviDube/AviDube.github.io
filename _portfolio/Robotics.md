@@ -1,4 +1,10 @@
 ---
+order: 6
+organization: "Team 1961Z"
+field: "Competition"
+short_title: "VEX Robotics"
+summary: "I programmed autonomous routines for four competition seasons and modeled our robot and field in Unity."
+cover_alt: "Competition robots and trophies"
 title: "Robotics"
 excerpt: "A showcase of all my accomplishments on the robotics team 1961Z as the lead programmer."
 date: 2021-06-20

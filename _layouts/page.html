@@ -1,14 +1,11 @@
 ---
 layout: default
 ---
-
-<div class="page-wrapper">
-  <div class="page-header fade-in">
-    {% if page.title %}
-    <h1 class="page-title"><span class="gradient-text">{{ page.title }}</span></h1>
-    {% endif %}
-  </div>
-  <div class="prose fade-in delay-1">
-    {{ content }}
-  </div>
+<div class="wrap inside">
+  {% if page.title %}
+  <header class="page-heading">
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  {% endif %}
+  <div class="prose">{{ content }}</div>
 </div>
