@@ -97,9 +97,9 @@ img { max-width: 100%; display: block; }
 }
 .eyebrow { display: flex; align-items: center; gap: 12px; font-weight: 600; letter-spacing: .095em; }
 .eyebrow::before { content: ''; width: 30px; height: 2px; background: currentColor; }
-.intro h1 { font-size: clamp(74px,8.25vw,124px); margin: 19px 0 23px -.045em; line-height: .99; letter-spacing: -.058em; }
+.intro h1 { font-size: clamp(46px,4.8vw,68px); margin: 17px 0 18px -.035em; line-height: 1.1; letter-spacing: -.045em; }
 .intro h1 span { color: var(--accent); }
-.intro p { max-width: 465px; font-size: clamp(18px,1.43vw,21px); letter-spacing: -.018em; line-height: 1.55; }
+.intro p { max-width: 465px; font-size: clamp(18px,1.43vw,21px); letter-spacing: -.018em; line-height: 1.55; text-wrap: pretty; }
 .intro p a { white-space: nowrap; color: var(--ink); font-weight: 600; }
 .intro p a:hover { color: var(--accent); }
 .actions { gap: 12px; margin-top: 32px; flex-wrap: wrap; }
@@ -252,7 +252,6 @@ img { max-width: 100%; display: block; }
 }
 @media (max-width: 920px) {
   .hero { grid-template-columns: 48% 52%; }
-  .intro h1 { font-size: 8.9vw; }
   .intro p { font-size: 17px; }
   .eyebrow { font-size: 12px; letter-spacing: .06em; }
   .actions { margin-top: 24px; }
@@ -292,7 +291,7 @@ img { max-width: 100%; display: block; }
   .nav-toggle:not([hidden]) + .menu.open { display: grid; justify-items: start; }
   .hero { display: block; padding-block: 44px 35px; }
   .intro { padding: 0; }
-  .intro h1 { font-size: clamp(62px,16.6vw,88px); margin-block: 16px 18px; }
+  .intro h1 { font-size: clamp(38px,10.5vw,50px); margin-block: 14px 16px; }
   .intro p { max-width: 490px; }
   .model { margin: 20px auto 0; max-width: 530px; }
 
