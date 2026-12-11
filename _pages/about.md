@@ -64,7 +64,7 @@ Robotics has been part of my life since VEX: I was a **four-time Worlds qualifie
 
 | Degree | Institution | Completion |
 |---|---|---|
-| M.S. Computer and Civil Engineering | Carnegie Mellon University | Expected December 2026 |
+| M.S. Computer and Civil Engineering | Carnegie Mellon University | December 2026 |
 | B.S. Computer Engineering | Purdue University | May 2025 |
 
 At CMU, I'm a fully funded graduate research assistant with the Robotics Institute (Courtesy Student status), with a **3.8/4.0 GPA**.
